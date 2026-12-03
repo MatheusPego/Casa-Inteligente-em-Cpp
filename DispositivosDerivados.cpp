@@ -167,3 +167,42 @@ void AssistenteVirtual::usar() {
     std::cout << getAssistenteTexto() << " (" << nome << ") executou: \""
               << comando << "\" | Volume: " << volume << "%\n";
 }
+
+// ---------------- ArCondicionado ----------------
+
+// A temperatura inicial é fornecida durante o cadastro do dispositivo.
+
+ArCondicionado::ArCondicionado(const std::string& nome,
+                               const std::string& comodo,
+                               const std::string& marca,
+                               const std::string& modelo,
+                               int temperaturaInicial)
+    : Dispositivo(nome, comodo, marca, modelo),
+      temperatura(temperaturaInicial) {}
+
+std::string ArCondicionado::getTipo() const {
+    return "Ar-condicionado";
+}
+
+// Exibe os dados comuns e acrescenta a temperatura configurada.
+void ArCondicionado::exibirStatus() const {
+    Dispositivo::exibirStatus();
+    std::cout << " | Temperatura: " << temperatura << " °C\n";
+}
+
+// Permite ajustar a temperatura somente quando o aparelho está ligado.
+// Ligar e desligar continuam sendo operações herdadas de Dispositivo.
+void ArCondicionado::usar() {
+    if (!estaLigado()) {
+        std::cout << nome
+                  << " está desligado. Ligue o aparelho antes de ajustar a temperatura.\n";
+        return;
+    }
+
+    temperatura = lerInteiro(
+        "Defina a temperatura (16 a 30 °C): ", 16, 30
+    );
+
+    std::cout << nome << " ajustado para "
+              << temperatura << " °C.\n";
+}

@@ -92,4 +92,19 @@ public:
     void usar() override;
 };
 
+// Ar-condicionado com temperatura ajustável e estado ligado/desligado
+class ArCondicionado : public Dispositivo {
+private:
+    int temperatura;
+
+public:
+    ArCondicionado(const std::string& nome, const std::string& comodo,
+                   const std::string& marca, const std::string& modelo,
+                   int temperaturaInicial);
+
+    std::string getTipo() const override;
+    void exibirStatus() const override;
+    void usar() override;
+};
+
 #endif // DISPOSITIVOS_DERIVADOS_HPP

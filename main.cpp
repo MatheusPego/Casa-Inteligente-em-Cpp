@@ -83,15 +83,19 @@ void cadastrarDispositivo(
     std::cout << "2 - Cortina Inteligente\n";
     std::cout << "3 - Robô Aspirador\n";
     std::cout << "4 - Assistente Virtual (Alexa/Google/Siri)\n";
+    std::cout << "5 - Ar-condicionado\n";
 
-    int tipo = lerInteiro("Escolha o tipo de dispositivo: ", 1, 4);
+    int tipo = lerInteiro("Escolha o tipo de dispositivo: ", 1, 5);
     std::string nome = lerTexto("Nome do dispositivo: ");
     std::string comodo = lerTexto("Cômodo: ");
     std::string marca = lerTexto("Marca: ");
     std::string modelo = lerTexto("Modelo: ");
 
     if (tipo == 1) {
-        int intensidade = lerInteiro("Intensidade inicial (0 a 100): ", 0, 100);
+        int intensidade = lerInteiro(
+            "Intensidade inicial (0 a 100): ", 0, 100
+        );
+
         std::cout << "1 - Luz fria | 2 - Luz moderada | 3 - Luz quente\n";
         CorLuz cor = static_cast<CorLuz>(
             lerInteiro("Cor inicial: ", 1, 3)
@@ -109,12 +113,14 @@ void cadastrarDispositivo(
             static_cast<EstadoCortina>(estado)
         ));
     } else if (tipo == 3) {
-        int bateria = lerInteiro("Nível inicial de bateria (0 a 100): ", 0, 100);
+        int bateria = lerInteiro(
+            "Nível inicial de bateria (0 a 100): ", 0, 100
+        );
 
         dispositivos.push_back(std::make_unique<RoboAspirador>(
             nome, comodo, marca, modelo, bateria
         ));
-    } else {
+    } else if (tipo == 4) {
         std::cout << "1 - Alexa | 2 - Google Assistente | 3 - Siri\n";
         int sistema = lerInteiro("Tipo de assistente: ", 1, 3);
         int volume = lerInteiro("Volume inicial (0 a 100): ", 0, 100);
@@ -122,6 +128,14 @@ void cadastrarDispositivo(
         dispositivos.push_back(std::make_unique<AssistenteVirtual>(
             nome, comodo, marca, modelo,
             static_cast<TipoAssistente>(sistema), volume
+        ));
+    } else if (tipo == 5) {
+        int temperatura = lerInteiro(
+            "Temperatura inicial (16 a 30 °C): ", 16, 30
+        );
+
+        dispositivos.push_back(std::make_unique<ArCondicionado>(
+            nome, comodo, marca, modelo, temperatura
         ));
     }
 
@@ -149,6 +163,7 @@ int selecionarDispositivo(
     const std::vector<std::unique_ptr<Dispositivo>>& dispositivos
 ) {
     listarDispositivos(dispositivos);
+
     int escolha = lerInteiro(
         "Escolha o número do dispositivo: ",
         1,
@@ -164,9 +179,11 @@ int main() {
     std::cout << "------------------------------------------------------------------------\n";
     std::cout << "                       SISTEMA DE CASA INTELIGENTE                      \n";
     std::cout << "------------------------------------------------------------------------\n";
-    std::cout << "Cadastro de usuários do sistema. O primeiro cadastro deve ser um adulto.\n";
+    std::cout << "Cadastro de usuários do sistema. "
+                 "O primeiro cadastro deve ser um adulto.\n";
 
     cadastrarPessoa(pessoas, true);
+
     while (lerInteiro(
         "\nDeseja cadastrar outra pessoa? (1 - Sim / 0 - Não): ", 0, 1
     ) == 1) {
@@ -218,6 +235,8 @@ int main() {
                 Dispositivo& dispositivo =
                     *dispositivos[selecionarDispositivo(dispositivos)];
 
+                // O estado do ar-condicionado também é controlado por aqui,
+                // usando ligar/desligar herdados de Dispositivo.
                 if (dispositivo.estaLigado()) {
                     dispositivo.desligar();
                 } else {
