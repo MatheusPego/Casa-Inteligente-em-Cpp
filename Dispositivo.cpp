@@ -1,15 +1,26 @@
 #include "Dispositivo.hpp"
+
 #include <iostream>
 
-Dispositivo::Dispositivo(const std::string& nome, const std::string& comodo)
-    : nome(nome), comodo(comodo), ligado(false) {}
+// Todos os dispositivos começam desligados e guardam seus dados de identificação.
+Dispositivo::Dispositivo(const std::string& nome, const std::string& comodo,
+                         const std::string& marca, const std::string& modelo)
+    : nome(nome), comodo(comodo), marca(marca), modelo(modelo), ligado(false) {}
 
-std::string Dispositivo::getNome() const {
+const std::string& Dispositivo::getNome() const {
     return nome;
 }
 
-std::string Dispositivo::getComodo() const {
+const std::string& Dispositivo::getComodo() const {
     return comodo;
+}
+
+const std::string& Dispositivo::getMarca() const {
+    return marca;
+}
+
+const std::string& Dispositivo::getModelo() const {
+    return modelo;
 }
 
 bool Dispositivo::estaLigado() const {
@@ -26,9 +37,12 @@ void Dispositivo::desligar() {
     std::cout << nome << " foi desligado.\n";
 }
 
+// Exibe os dados comuns; as classes derivadas acrescentam seu próprio estado.
 void Dispositivo::exibirStatus() const {
     std::cout << "[" << getTipo() << "] " << nome
-              << " | Comodo: " << comodo
+              << " | Cômodo: " << comodo
+              << " | Marca: " << marca
+              << " | Modelo: " << modelo
               << " | Estado: " << (ligado ? "Ligado" : "Desligado");
 }
 
@@ -37,5 +51,5 @@ bool Dispositivo::usaBateria() const {
 }
 
 void Dispositivo::recarregar() {
-    std::cout << nome << " nao utiliza bateria.\n";
+    std::cout << nome << " não utiliza bateria.\n";
 }
