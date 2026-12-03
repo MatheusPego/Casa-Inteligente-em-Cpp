@@ -1,19 +1,28 @@
 #ifndef PESSOA_HPP
 #define PESSOA_HPP
 
-#include <iostream>
 #include <string>
 
+enum class NivelPrivilegio {
+    Admin = 1,
+    Morador = 2,
+    Convidado = 3
+};
+
 class Pessoa {
-protected:
+private:
     std::string nome;
+    NivelPrivilegio privilegio;
 
 public:
-    Pessoa(std::string n);
-    virtual ~Pessoa() = default;
+    Pessoa(const std::string& nome, NivelPrivilegio privilegio);
 
-    virtual void apresentar() const;
     std::string getNome() const;
+    NivelPrivilegio getPrivilegio() const;
+    std::string getPrivilegioTexto() const;
+
+    bool podeCadastrarDispositivo() const;
+    bool podeCadastrarPessoa() const;
 };
 
 #endif // PESSOA_HPP

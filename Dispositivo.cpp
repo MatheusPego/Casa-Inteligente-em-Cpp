@@ -1,8 +1,41 @@
 #include "Dispositivo.hpp"
+#include <iostream>
 
-Dispositivo::Dispositivo(std::string m, std::string mod, std::string n) 
-    : marca(m), modelo(mod), nome(n), ligado(false) {}
+Dispositivo::Dispositivo(const std::string& nome, const std::string& comodo)
+    : nome(nome), comodo(comodo), ligado(false) {}
 
-void Dispositivo::exibirInfo() const {
-    std::cout << "Dispositivo: " << nome << " | Marca: " << marca << " | Modelo: " << modelo << std::endl;
+std::string Dispositivo::getNome() const {
+    return nome;
+}
+
+std::string Dispositivo::getComodo() const {
+    return comodo;
+}
+
+bool Dispositivo::estaLigado() const {
+    return ligado;
+}
+
+void Dispositivo::ligar() {
+    ligado = true;
+    std::cout << nome << " foi ligado.\n";
+}
+
+void Dispositivo::desligar() {
+    ligado = false;
+    std::cout << nome << " foi desligado.\n";
+}
+
+void Dispositivo::exibirStatus() const {
+    std::cout << "[" << getTipo() << "] " << nome
+              << " | Comodo: " << comodo
+              << " | Estado: " << (ligado ? "Ligado" : "Desligado");
+}
+
+bool Dispositivo::usaBateria() const {
+    return false;
+}
+
+void Dispositivo::recarregar() {
+    std::cout << nome << " nao utiliza bateria.\n";
 }
